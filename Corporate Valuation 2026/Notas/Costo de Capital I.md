@@ -129,9 +129,36 @@ Los betas de regresión presentan **problems** dado que el **error estandar** es
 
 Es recomendable utilizar betas de regresión cuando la empresa esta **listada** y cuenta con **datos historicos**, el negocio y el apalancamiento haya sido **constante** y se proyecte no cambie drásticamnte en el futuro, el **error estandar** de la regresión sea **bajo** o aceptable y **falta de muestras comparables** ue impidan hacer un bottom up.
 
+Se debe tomar la beta mas reciente a la **fecha de corte de la valoración** porque el **costo de capital** representa un **costo de oportunidad actual**. Se debe capturar el perfil actual de la empresa dado que estas y los sectores cambian. Asimismo el **apalancamiento financiero** cambia con el tiempo.
+
 ### Betas Bottom up.
 
+Bajo esta metodología la beta bottom up se expresa mediante el **promedio de betas** de una muestra de **empresas comparables**. Refleja el **riesgo promedio del negocio**.
 
+Los betas bottom up tienen la ventaja de ser **menos volatiles** que los de regresión. Sirve tambien para **empresas no listadas**.
+
+#### Desapalancamiento de $\beta$
+Cuando se obtiene una $\beta$ del sector, esta viene con el **apalancamiento del sector**. Por lo que se debe **desapalancar** para que vuelva a ser **apalancada** por la **estructura de deuda de la empresa**. Esto se hace mediante la formula de **Hamada**.
+
+$$
+\beta_U = \frac{\beta_L}{[1 + (1-t)\frac{D}{E}]}
+$$
+
+Donde:
+* $\beta_U$: Beta desapalancado.
+* $\beta_L$: Beta apalancado.
+* $t$: Tasa de impuesto a la renta marginal de la **industria**.
+* $D/E$: Estructura de Capital promedio de la **industria**.
+
+$$
+\beta_L = \beta_U [1+ (1-t)\frac{D}{E}]
+$$
+
+Donde:
+* $\beta_U$: Beta desapalancado.
+* $\beta_L$: Beta apalancado.
+* $t$: Tasa de impuesto a la renta marginal de la **empresa**.
+* $D/E$: Estructura de Capital de la **empresa**.
 
 
 
