@@ -26,3 +26,5 @@ Aquellas empresas maduras tienden a pagar mas dividendos.
 
 * Incluye tb recompra de acciones.
 * Para reducir la volatilidad del precio de las accciones es mantener una politic de dividendos sin impotar i ha habio un año bueno o año malo.
+
+

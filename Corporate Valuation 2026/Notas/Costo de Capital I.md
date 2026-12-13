@@ -160,6 +160,25 @@ Donde:
 * $t$: Tasa de impuesto a la renta marginal de la **empresa**.
 * $D/E$: Estructura de Capital de la **empresa**.
 
+#### Escudo Fiscal en el Perú
+
+La tasa **impositiva marginal** es la tasa legal de impuesto a la renta que aplica sobre el último dólar o sol adicional de utilidad que genera una empresa. Se aplica ante cualquier variación incremental de ingresos o deducción de gastos.
+
+La **tasa impositiva legal** es aquella por la norma tributaria del país. Para el caso de Perú es de **29.5%**.
+
+
+En Perú la **participacion de trabajadores** en las utilidades es deducible del impuesto a la renta.
+
+| Tasa de participación de los trabajadores en las utilidades | Industrias / Actividades económicas |
+| :---: | :---: |
+| 10% | Pesca, Telecomunicaciones, Manufactura |
+| 8% | Minería, Comercio, Restaurantes |
+| 7.5% | Construcción |
+| 5% | Otras actividades |
+
+### Beta ajustado por cash
+El beta ajustado por cash es un ajuste realizado por el profesor **Prof. Aswath Damodaran** con el fin de **aislar el riesgo puro de los activos operativos de la empresa**.
+
 
 
 Empresas pequeñas o jovenes, empresas ciclicas tienen mas riesgo.
