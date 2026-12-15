@@ -1,15 +1,53 @@
 # Proyección de Flujos de Caja
 
-## Crecimiento
+Existen 3 métodos para estimar el crecimiento de una empresa. Usar estimaciones de **analistas especializados**, usar **tasas de crecimiento historicas** y **fundamentos económicos**. 
 
-* Inversion vs crecimiento.
+## Estimaciones de analistas
+Las estimaciones de analistas sirven para **empresas listadas** y para estimar resultados en el **corto plazo** (siguiente trismestre). La proyección a largo plazo es limitada.
 
-* Analista especializados. No se enfocan en el largo plazo.
-* Tasa de crecimiento historicas. El pasado es un pobre predictor del futuro.
+## Estimaciones en base al crecimiento histórico
+No se puede estimar el futuro mirando sólo al pasado. En el pasado ocurren eventos extraodrinarios que distorsionan la data.
 
-* Analisis prospectvos. Entender como y en funcion de que crecen las empresas.
+### Analisis Prospectivo
+Hay que entender como y en función a que crecen las empresas.
 
-### Fundamentos economicos de crecimiento
+## Fundamentos economicos de crecimiento
+
+El **crecimiento de las utilidades** dependen del rendimiento de las **nuevas inversiones**. Si una empresa no invierte, es dificil que cresca en el largo plazo.
+
+### Crecimiento Utilidad Operativa
+
+$$
+g_\text{EBIT}=\text{Tasa de reinversión} * ROIC
+$$
+
+Donde:
+$$
+\text{Tasa de reinversión} = \frac{CAPEX - depreciación + \text{variación capital de trabajo}}{NOPAT}
+$$
+
+$$
+ROIC = \frac{NOPAT}{\text{VL Deuda} + \text{VL Patrimonio} - Efectivo}
+$$
+
+$$
+\text{Net Operating Profit After Taxes (NOPAT)} = EBIT(1-t)
+$$
+
+### Crecimiento Utilidad Neta
+
+$$
+g_\text{EPS}= \text{Retention Ratio}*\text{ROE}
+$$
+
+Donde:
+* $\text{Retention Ratio}$: Tasa de reinversión.
+* $\text{ROE}$: Rendimiento del capital invertido.
+
+> **Importante**
+> * La utilidad neta incluye el efecto de la **deuda** y rendimiento de los **activos no operativos**.
+> * El crecimiento por si solo no crea valor. Las empresa sólo crean valor cuando su **ROIC es mayor a su WACC**.
+
 
 * Tasa de crecimiento en funcion a la tasa de reinversión.
 

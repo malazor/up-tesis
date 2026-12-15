@@ -177,25 +177,46 @@ En Perú la **participacion de trabajadores** en las utilidades es deducible del
 | 5% | Otras actividades |
 
 ### Beta ajustado por cash
-El beta ajustado por cash es un ajuste realizado por el profesor **Prof. Aswath Damodaran** con el fin de **aislar el riesgo puro de los activos operativos de la empresa**.
+El beta ajustado por cash es un ajuste realizado por el profesor **Prof. Aswath Damodaran** con el fin de **aislar el riesgo puro de los activos operativos de la empresa**. Tanto el **cash** como los **equivalentes a cash** son activos no operativos que no tienen riesgo sistemático por lo que se asume que el $\beta_{cash}=0$. Aisla el verdadeo riesgo del negocio operativo.
 
+Se calcula de la siguiente manera:
+$$
+\beta_\text{Ajustado por cash} = \frac{\beta_\text{Empresa}}{1 - \frac{Cash}{Firm Value}}
+$$
 
+Donde:
+* $Cash$: Saldo de **caja y equivalentes de efectivo**.
+* $\text{Firm Value}$: Valor total de la Firma. $\text{Market Cap} + \text{Deuda Total}$
 
-Empresas pequeñas o jovenes, empresas ciclicas tienen mas riesgo.
+* **Enterprise Value**: Lo que valen las **operaciones puras** del negocio.
+* **Firm Value**: Lo que valen **todos los activos** financiados por accionistas y acreedores.
 
-Volatilidad del activo respecto a la volatilidad del mercado.
+### Estimar Costo de Capital del Equity por Yahoo Finance.
 
-Betas mas alto para empresas mas apalancamiento.
+Yahoo Finance provee Market Cap y Enterprise Value. Da **deuda neta** se calcularía restando el **market cap** del **enterprise value**.
 
-se estiman en base a regresion y bottom up.
+La deuda neta puede ser negativa.
 
-Escudo Fiscal y tasa participacion de los trabajadores. Diapositiva 92y 93.
+# Tasa WACC
 
-Unlevered beta corrected for cash
-El cash de la empresa no tine risgo. 94.
+Se estima como el costo promedio ponderado de la deuda y el equity en un mundo con impuestos.
 
+$$
+r_{WACC}= r_e \frac{E}{E+D} + r_d(1-t) \frac{D}{E+D}
+$$
 
-## Costo de Capital de la Deuda
+Donde:
+* $r_e$: Costo de Capital del Equity
+* $r_d$: Costo de Capital de la Deuda
+* $D$: Valor de mercado de la Deuda Neta
+* $E$: Valor de mercado del Equity.
+* $t$: Tasa Impositiva Marginal.
 
+**Importante:** Tanto E como D son **valores de mercado** del Equity y Deuda. Son costos de oportunidad actuales no valores historicos. $r_d$ significa cuanto costaría endeudarse a día de hoy. La **tasa marginal (T)** es la tasa que paga el ultimo sol, no la tasa efectiva promedio.
 
+# Costo de Capital de la Deuda ($k_d$)
+Es el **costos de oportunidad de emitir deuda** para funanaciar los flujos de caja de la compañía.
 
+$$
+r_d=r_f + \text{Spread por riesgo de la firma}
+$$
