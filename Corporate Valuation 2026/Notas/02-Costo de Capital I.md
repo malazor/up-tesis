@@ -220,3 +220,9 @@ Es el **costos de oportunidad de emitir deuda** para funanaciar los flujos de ca
 $$
 r_d=r_f + \text{Spread por riesgo de la firma}
 $$
+
+Transformacion Costo de Capital de la Deuda de USD a PEN
+
+$$
+kd_\text{PEN} = (1+kd_\text{USD}) \frac{1+I_\text{PEN}}{1+I_\text{USD}}
+$$
