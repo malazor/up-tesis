@@ -48,38 +48,129 @@ Donde:
 > * La utilidad neta incluye el efecto de la **deuda** y rendimiento de los **activos no operativos**.
 > * El crecimiento por si solo no crea valor. Las empresa sólo crean valor cuando su **ROIC es mayor a su WACC**.
 
-
-* Tasa de crecimiento en funcion a la tasa de reinversión.
-
-* La inversion depente de las espectativas de crecimiento.
-
-Tasa de reinversion * Crecimiento
-
-gEBIT = Tasa de reinversion * ROIC
-
-Tasa de Reinversion = (CAPEX - depreciacion + variacion de capital de trabajo) / NOPAT
-
-ROIC = NOPAT / (VL Deuda + VL Patrimoio - Cash)
-
-VL = Valor en libros.
-
-gEPS = Retencion ratio * ROE
-
-El crecimiento solo crea valor si el ROIC es mayor que el WACC.
-
 ## Ciclo de vida y el flujo de caja de una empresa
 
-Madures es cuando una empresa ya agotó la mayoria de oportunidades de crecimiento extraorinario.
+Con el fin de pronosticar los **flujos de caja futuros** de una empresa, es necesario saber en que fase del ciclo de vida se encuentra. Las fases son:
+* **Fase de crecimiento**: Las que crecen a tasas mucho mayores que las de largo plazo y que demorarán en llegar a la madurez. Por ejemplo start ups y empresas innovadoras.
+* **Fase de transición**: Son aquellas que crecen a tasas un poco mayor que la de largo plazo y que no demorarán mucho en llegar a la madurez.
+* **Fase de madurez**: Son aquellas que crecen a tasas cercanas a las de largo plazo. 
 
-## Modelos estilizados de crecimiento
+### Concepto de madurez
+La empresa ya **agotó la mayoría de oportunidades de crecimiento extraordinario**. En estos casos la empresa crece a una tasa similar a la de la economía.
+
+Es común que la empresa **reparta mas dividendos** que empresas en fases anteriores, debido a que existe pocas oportunidades de reinversión dado que el crecimiento es acotado.
+
+### Duración del periodo extraordinario
+En una valoración típica los flujos de proyectan año a año durante el periodo de crecimiento extraordinario (número de años que le toma llegar a la madurez). Luego se estima el valor terminal.
+
+La duración del periodo extraordinario tambien depende de la situacion de cada empresa:
+* Madurez de la industria.
+* Fase del ciclo de vida en donde se encuentra.
+* Mercados en los que participan.
+* Market share actual y potencial.
+* Posicion competitiva. Si es sostenible, el periodo de crecimiento puede ser mayor.
+
+Una empresa puede acelerar o prolongar su periodo extraordinario. Una fase de M&A puede afectar.
+
 
 ## Proyeccion de Flujo de Caja Libre
 
-* Estimar los Flujo de Caja pasadas.
+```mermaid
+flowchart LR
+    %% Nodos circulares principales
+    A(("Ingresos"))
+    B(("Egresos"))
+    C(("Inversiones"))
+    D(("Flujo de<br/>caja"))
 
-* FCFF y FCFE. FCFF es mas facil de hacer.
+    %% Nodos de operadores (sin fondo)
+    OP1["➖"]
+    OP2["➖"]
+    OP3["🟰"]
 
-## FCFF
+    %% Conexiones sin punta de flecha
+    A --- OP1 --- B --- OP2 --- C --- OP3 --- D
+
+    %% Estilos para imitar los círculos azules
+    classDef circulo fill:#4472C4,stroke:#2F528F,stroke-width:1px,color:#FFFFFF,font-size:14px;
+    classDef operador fill:transparent,stroke:transparent,color:#8EAADB,font-size:24px;
+
+    class A,B,C,D circulo;
+    class OP1,OP2,OP3 operador;
+
+    %% Ocultar las líneas grises conectoras
+    linkStyle default stroke:transparent,stroke-width:0px;
+
+```
+### Procedimiento
+Es necesario estimar los **flujo de caja del pasado** para tener una base para proyectar los del **futuro**. Ello requiere reordenar las cuentas que presentan las empresas en sus EEFF.
+```mermaid
+flowchart LR
+    %% Columna 1: Punto de partida
+    V(("💰<br/><b>Ventas</b>"))
+
+    %% Columna 2: Utilidad Bruta
+    UB["📊<br/><b>Utilidad<br/>Bruta</b>"]
+
+    %% Columna 3: Utilidad Operativa
+    UO["⚙️<br/><b>Utilidad<br/>Operativa</b>"]
+
+    %% Columna 4: FCFF (Destacado)
+    FCFF(("🏢<br/><b>FCFF</b><br/><i>Flujo para<br/>la Firma</i>"))
+
+    %% Columna 5: FCFE (Meta Final)
+    FCFE(("💎<br/><b>FCFE</b><br/><i>Flujo para el<br/>Accionista</i>"))
+
+    %% Conexiones con los ajustes como etiquetas
+    V -- "- Costo de ventas" --> UB
+    UB -- "- Gastos operativos" --> UO
+    UO -- "- Impuestos<br/>+ Depreciación/amort.<br/>- CAPEX (inversiones)<br/>± Var. capital de trabajo" --> FCFF
+    FCFF -- "- Intereses<br/>+ Escudo fiscal<br/>± Financiamiento neto" --> FCFE
+
+    %% Estilos tipo infografía
+    classDef inicio fill:#4472C4,stroke:#2F528F,stroke-width:2px,color:#FFFFFF,font-size:14px;
+    classDef paso fill:#EDF2F8,stroke:#4472C4,stroke-width:2px,color:#1F3864,font-size:13px;
+    classDef fcff fill:#FCE4D6,stroke:#ED7D31,stroke-width:3px,color:#833C0C,font-size:14px;
+    classDef fcfe fill:#C6E0B4,stroke:#548235,stroke-width:3px,color:#274E13,font-size:14px;
+
+    class V inicio;
+    class UB,UO paso;
+    class FCFF fcff;
+    class FCFE fcfe;
+
+```
+
+
+## Free Cash Flow to the firm (FCFF)
+Flujo de caja generado por las operaciones de la empresa sin tomar en cuenta cómo se financia.
+
+$$
+FCFF = EBIT - TAX + DEPRECIACION - CAPEX +- \text{Variacion Capital Trabajo}
+$$
+
+$$
+FCFF = NOPAD - \text{Inversion Neta} +- \text{Variacion Capital Trabajo}
+$$
+Donde:
+* $Inversion Neta$: Inversion a Largo Plazo.
+* $\text{Variacion Capital Trabajo}$: Inversion a Corto Plazo.
+
+$$
+FCFF = NOPAD - \text{Reinversión}
+$$
+Donde:
+$$\text{Tasa de Reinversión} = \frac{CAPEX - Depreciación +- \text{Variacion Capital Trabajo}}{NOPAT}$$
+
+### Variacion de capital de trabajo
+Se utiliza el concepto de **non cash working capital**.
+$$
+\text{Non-cash working capital}= \text{Activo Corriente menos Cash} - \text{Pasivo Corriente menos cash}
+$$
+Incluye solo **partidas operativas.**
+
+## Free Cash Flow to Equity (FCFE)
+Flujo de caja disponible para los accionistas, despues de considerar el efecto financiamiento.
+
 
 * EBIT - Impuestos + Depreciacion - CAPEX +- Variacion de apital de trabajo.
 * NOPAT = EBIT*(1-t) - (Depreciacion - CAPEX) +- Variacion de trabajo
