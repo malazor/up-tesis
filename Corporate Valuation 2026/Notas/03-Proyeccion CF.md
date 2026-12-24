@@ -152,6 +152,7 @@ $$
 FCFF = NOPAD - \text{Inversion Neta} +- \text{Variacion Capital Trabajo}
 $$
 Donde:
+* NOPAD: EBIT*(1-t)
 * $Inversion Neta$: Inversion a Largo Plazo.
 * $\text{Variacion Capital Trabajo}$: Inversion a Corto Plazo.
 
@@ -164,29 +165,56 @@ $$\text{Tasa de Reinversión} = \frac{CAPEX - Depreciación +- \text{Variacion C
 ### Variacion de capital de trabajo
 Se utiliza el concepto de **non cash working capital**.
 $$
-\text{Non-cash working capital}= \text{Activo Corriente menos Cash} - \text{Pasivo Corriente menos cash}
+\text{Non-cash working capital}= \text{Activo Corriente menos Cash} - \text{Pasivo Corriente menos deuda}
 $$
 Incluye solo **partidas operativas.**
 
-## Free Cash Flow to Equity (FCFE)
-Flujo de caja disponible para los accionistas, despues de considerar el efecto financiamiento.
-
-
-* EBIT - Impuestos + Depreciacion - CAPEX +- Variacion de apital de trabajo.
-* NOPAT = EBIT*(1-t) - (Depreciacion - CAPEX) +- Variacion de trabajo
-* Inversion Neta (Capex - Depreciacion)
-* NOPAT - Reinversion = FCFF
-
 * Capital de trabajo. Non csh working capita. Activo Corriente sin cash - Pasivo Corriente sin deuda. Ver valoracion Leche Gloria.
 
-## FCFE
+## Free Cash Flow to Equity (FCFE)
+Flujo de caja disponible para los accionistas, despues de considerar el efecto financiamiento. Para obtener el FCFE se puede hacer de dos maneras, partiendo de la **utilidad neta** o del **Free Cash Flow to the Firm**.
 
-* Se parte de la utilidad neta o del FCFF
+$$
+FCFE = \text{Utilidad Neta} + \text{Depreciaciones} - \text{Inversiones} +- \text{Capital de Trabajo} +- \text{Financiamiento Neto}
+$$
+
+$$
+FCFE = FCFF - \text{Intereses} + \text{Escudo Fiscal Intereses} +- \text{Financiamiento Neto}
+$$
+
+Donde:
+$$\mathbf{\text{Financiamiento Neto} = \text{Nueva Deuda Emitida} - \text{Amortización del Principal de Deuda}}$$
 
 ## Proyeccion Flujo de Caja Futuros.
 
-* Ingrresos. Top-Down o Bottom up.
-* Topdown. Se obtiene la tasa de crecimiento esperado del PBI nominal. El PBI e da read, se debe relacionar con el PBI nominal.
-* Topdown. Se proyecta la cuota de mercado de la empresa.
-* Bottom up.
+### Ingrresos.
 
+Entre los enfoques para proyectar ingresos tenemos:
+* Top-Down o Bottom up. A partir de una **variable marcoeconomica** como PBI o cuota de mercado se estiman los ingresos en funcion a esa variable.
+* Bottom.up. Se empieza por proyectar por **líneas de productos, locales o segmentos**. Luego se van agregando hasta alcanzar los ingresos totales de la empresa.
+* Híbrido. Para de empresas con varias lineas de productos, se aplica el enfoque topdown para algunas y bottom - up para otras.
+
+### PBI Nominal vs PBI Real
+Las cifras de crecimiento generalmente se presentan en términos reales y los flujos de caja en terminos nominales. Para convertir de Real a Nominar aplicar la siguiente formula:
+
+$$
+\text{Tasa de Crecimiento PBI}_\text{Nominal} = (1 + \text{Tasa de Crecimiento PBI}_\text{Real}) * (1 + \text{Tasa de Inflación})
+$$
+
+### Egresos y Márgenes
+Es usual proyectar margenes. El util utilizar la relacion entre venta por indicadores de desempeño financiero (EBITDA, EBIT, Utilidad Neta). Hay que hacer un **benchmark**.
+
+### Tasa Impositiva
+Hay que utilizar la tasa impositiva marginal en el largo plazo. (Mas x% en el Perú).
+
+### Proyección de Inversiones
+
+$$
+\text{Inversion Neta} = \text{Inversion} - \text{Depreciación}
+$$
+
+Hacer benchmark con otras empresas del sector. Y evaluar las siguientes relaciones:
+* Tasa de Reinversion.
+* Inversion Neta /Ventas.
+* Inversion Neta /NOPAD.
+* Ventas / VL PAtrimonio + VL Deuda - cash
